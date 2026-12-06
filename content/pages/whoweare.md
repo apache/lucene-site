@@ -106,6 +106,7 @@ template: lucene/tlp/page
 - *[Trevor McCulloch](https://github.com/mccullocht)* (mccullocht@...)
 - *[Kaival Parikh](https://www.linkedin.com/in/kaivalnp)* (kaivalnp@...)
 - *[Shubham Chaudhary](https://www.linkedin.com/in/shubham-chaudhary13/)* (shubhamvishu@...)
+- *[Pulkit Gupta](https://www.linkedin.com/in/pulkitg64)* (pulkitg64@...)
 
 ## Emeritus
 
