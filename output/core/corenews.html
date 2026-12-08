@@ -179,15 +179,15 @@ It is a technology suitable for nearly any application that requires structured 
 <h3 id="lucene-1061-release-highlights">Lucene 10.6.1 Release Highlights:</h3>
 <p><strong>Bug fixes</strong></p>
 <ul>
-<li><strong>MMapDirectory:</strong> fixed losing shared arena grouping, where closing an old arena could remove a newer live arena of the same group.</li>
-<li><strong>Span queries:</strong> fixed a <code>NullPointerException</code> when a span query searches masked fields that have no indexed documents.</li>
-<li><strong>Doc-values range queries:</strong> fixed a long overflow in the range transform for GCD-encoded doc values, which could produce wrong results.</li>
-<li><strong>SortedSetSelector:</strong> fixed <code>intoBitSet</code> selecting the wrong value, or reading past a document's last ordinal.</li>
-<li><strong>Block-join sorting:</strong> fixed <code>ToParentBlockJoinSortField</code> mishandling missing child values, which could produce wrong sort order or a failure for <code>STRING</code> sorts.</li>
+<li>Fixed <code>MMapDirectory</code> losing shared arena grouping, where closing an old arena could remove a newer live arena of the same group.</li>
+<li>Fixed a <code>NullPointerException</code> when a span query searches masked fields that have no indexed documents.</li>
+<li>Fixed a long overflow in the range transform for GCD-encoded doc values, which could produce wrong results for doc values range queries.</li>
+<li>Fixed <code>SortedSetSelector</code> selecting the wrong value, or reading past a document's last ordinal, in <code>intoBitSet</code>.</li>
+<li>Fixed <code>ToParentBlockJoinSortField</code> mishandling missing child values, which could produce wrong sort order or a failure for STRING sorts.</li>
 </ul>
 <p><strong>Optimizations</strong></p>
 <ul>
-<li><strong>Hunspell:</strong> faster dictionary loading, from fewer allocations and cheaper input-cleaning and word-case checks.</li>
+<li>Faster Hunspell dictionary loading, from fewer allocations and cheaper input-cleaning and word-case checks.</li>
 </ul>
 <p>Please read CHANGES.txt for a full list of changes:</p>
 <p><a href="https://lucene.apache.org/core/10_6_1/changes/Changes.html">https://lucene.apache.org/core/10_6_1/changes/Changes.html</a></p>
