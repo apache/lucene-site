@@ -168,6 +168,39 @@ It is a technology suitable for nearly any application that requires structured 
 </div>
 
   <div>
+    <h2 id="apache-lucenetm-1061-available">
+      8 December 2026 - Apache Lucene™ 10.6.1 available
+      <a class="headerlink" href="#apache-lucenetm-1061-available" title="Permanent link">¶</a>
+    </h2>
+    <p>The Lucene PMC is pleased to announce the release of Apache Lucene 10.6.1.</p>
+<p>Apache Lucene is a high-performance, full-featured search engine library written entirely in Java. It is a technology suitable for nearly any application that requires structured search, full-text search, faceting, nearest-neighbor search across high-dimensionality vectors, spell correction or query suggestions.</p>
+<p>This patch release contains bug fixes and an optimization, highlighted below. The release is available for immediate download at:</p>
+<p><a href="https://lucene.apache.org/core/downloads.html">https://lucene.apache.org/core/downloads.html</a></p>
+<h3 id="lucene-1061-release-highlights">Lucene 10.6.1 Release Highlights:</h3>
+<p>Bug fixes</p>
+<ul>
+<li>
+<p>Fixed MMapDirectory losing shared arena grouping, where closing an old arena could remove a newer live arena of the same group.</p>
+</li>
+<li>
+<p>Fixed a NullPointerException when a span query searches masked fields that have no indexed documents.</p>
+</li>
+<li>
+<p>Fixed a long overflow in the range transform for GCD-encoded doc values, which could produce wrong results for doc values range queries.</p>
+</li>
+<li>
+<p>Fixed SortedSetSelector selecting the wrong value, or reading past a document's last ordinal, in intoBitSet.</p>
+</li>
+<li>
+<p>Fixed ToParentBlockJoinSortField mishandling missing child values, which could produce wrong sort order or a failure for STRING sorts.</p>
+</li>
+</ul>
+<p>Optimizations</p>
+<ul>
+<li>Faster Hunspell dictionary loading, from fewer allocations and cheaper input-cleaning and word-case checks.</li>
+</ul>
+<p>Please read CHANGES.txt for a full list of changes:</p>
+<p><a href="https://lucene.apache.org/core/10_6_1/changes/Changes.html">https://lucene.apache.org/core/10_6_1/changes/Changes.html</a></p>
     <h2 id="apache-lucenetm-1060-available">
       29 October 2026 - Apache Lucene™ 10.6.0 available
       <a class="headerlink" href="#apache-lucenetm-1060-available" title="Permanent link">¶</a>
@@ -3119,9 +3152,9 @@ with the release for a full list of details.</p>
   <div class="button-green">
     <a href="/core/downloads.html">Download</a>
     <div class="flap top">Click to</div>
-    <div class="flap bottom">Apache Lucene 10.6.0</div>
+    <div class="flap bottom">Apache Lucene 10.6.1</div>
   </div>
-  <div class="download-desc">Apache Lucene 10.6.0</div>
+  <div class="download-desc">Apache Lucene 10.6.1</div>
 </div>
 
 <h1 id="resources">Resources</h1>
@@ -3135,7 +3168,7 @@ with the release for a full list of details.</p>
 
 <h1 id="release-docs">Release Docs</h1>
 <ul>
-  <li><a href="/core/10_6_0/index.html">10.6.0</a></li>
+  <li><a href="/core/10_6_1/index.html">10.6.1</a></li>
 </ul>
 
 <h1 id="about">About</h1>
