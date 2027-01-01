@@ -34,8 +34,7 @@ compile the extensions it is used to generate code for.
 With modern packaging, setuptools >= 58.3.0, a number of setup.py commands are
 no longer supported. Invoking setup.py on the command line is deprecated but,
 as of Python 3.15, still works.
-See https://packaging.python.org/en/latest/discussions/setup-py-deprecated/
-for more about the topic. Use the _build_, _pip_ and _pytest_ modules instead.
+See [setup-py-deprecated](https://packaging.python.org/en/latest/discussions/setup-py-deprecated/) for more about the topic. Use the _build_, _pip_ and _pytest_ modules instead.
 
 - With modern packaging, setuptools >= 58.3.0, at the command line:
 ```
