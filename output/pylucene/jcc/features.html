@@ -97,14 +97,19 @@ s=d.getElementsByTagName('script')[0];
 <h2 id="installing-jcc">Installing JCC</h2>
 <p>JCC is a Python extension written in Python and C++. It requires a Java Runtime
 Environment (JRE) to operate as it uses Java's reflection APIs to do its work.
-It is built and installed via <em>distutils</em> or <em>setuptools</em>.</p>
+It is built and installed via <em>setuptools</em>.</p>
+<p>With modern packaging, setuptools &gt;= 58.3.0, a number of setup.py commands are
+no longer supported. Invoking setup.py on the command line is deprecated but,
+as of Python 3.15, still works.
+See https://packaging.python.org/en/latest/discussions/setup-py-deprecated/
+for more about the topic. Use the <em>build</em>, <em>pip</em> and <em>pytest</em> modules instead.</p>
 <p>See <a href="install.html">installation</a> for more information and operating system
 specific notes.</p>
 <h2 id="invoking-jcc">Invoking JCC</h2>
 <p>JCC is installed as a package and how to invoke it depends on the Python version
 used:</p>
 <ul>
-<li>python 3.6: <strong>python -m jcc</strong></li>
+<li>python 3.6 and newer: <strong>python -m jcc</strong></li>
 <li>python 2.7: <strong>python -m jcc</strong></li>
 <li>python 2.6: <strong>python -m jcc.__main__</strong></li>
 <li>python 2.5: <strong>python -m jcc</strong></li>
@@ -119,8 +124,7 @@ used:</p>
 <p>JCC started as a C++ code generator for hiding the gory details of accessing
 methods and fields on Java classes via Java's
 <a href="https://java.sun.com/j2se/1.5.0/docs/guide/jni/spec/invocation.html">Native Invocation Interface</a>.
-These C++ wrappers make it possible to access a Java object as if it was a regular
-C++ object.</p>
+These C++ wrappers make it possible to access a Java object as if it was a regular C++ object.</p>
 <p>It then became apparent that JCC could also generate the C++ wrappers for making
 these classes available to Python. Every class that gets thus wrapped becomes a
 <a href="https://docs.python.org/2/extending/newtypes.html">CPython type</a>.</p>
@@ -714,7 +718,7 @@ For example:</p>
 <div id="footer">
   <div class="copyright">
     <p>
-      Copyright &copy; 2011-2026 The Apache Software Foundation, Licensed under
+      Copyright &copy; 2011-2027 The Apache Software Foundation, Licensed under
       the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.  <a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy Policy</a>      <br/>
       Apache and the Apache logo are trademarks of The Apache Software Foundation.  Apache Lucene, Apache Solr and their
       respective logos are trademarks of the Apache Software Foundation.  Please see the <a href="https://www.apache.org/foundation/marks/">Apache Trademark Policy</a>
