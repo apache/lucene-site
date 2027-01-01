@@ -101,10 +101,9 @@ source code already, JCC's is to be found in the <em>jcc</em> subdirectory.</p>
 <h2 id="building-jcc">Building JCC</h2>
 <p>JCC is a Python extension written in Python and C++. It requires a Java Runtime
 Environment to operate as it uses Java's reflection APIs to do its work. It is
-built and installed via <em>distutils</em> or <a href="https://pypi.python.org/pypi/setuptools">setuptools</a>.</p>
+built and installed via <a href="https://pypi.python.org/pypi/setuptools">setuptools</a>.</p>
 <ul>
-<li>
-<p>On MacOS and Windows, <em>setup.py</em> will attempt to find a JDK on your system and
+<li>On MacOS and Windows, <em>setup.py</em> will attempt to find a JDK on your system and
 report what it found by showing the values for <em>JAVAHOME</em> and <em>JAVAFRAMEWORKS</em> it
 was able to derive. If the JDK installation that was found is not the one you
 wish to use or if you are not on MacOS or Windows, you can either edit <em>setup.py</em>
@@ -114,14 +113,32 @@ environment variables <em>JCC_JDK</em>, <em>JCC_INCLUDES</em>, <em>JCC_CFLAGS</e
 <em>JCC_LFLAGS</em>, <em>JCC_JAVAC</em> and <em>JCC_JAVADOC</em>, using os.pathsep as value separator
 to override them. The values hereby configured are going to be compiled into JCC's
 <em>config.py</em> file and are going to be used by JCC when invoking <em>setuptools</em> to
-compile the extensions it is used to generate code for.</p>
-</li>
-<li>
-<p>At the command line, enter:</p>
-</li>
+compile the extensions it is used to generate code for.</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="err">python setup.py build</span>
-<span class="err">sudo python setup.py install</span>
+<p>With modern packaging, setuptools &gt;= 58.3.0, a number of setup.py commands are
+no longer supported. Invoking setup.py on the command line is deprecated but,
+as of Python 3.15, still works.
+See https://packaging.python.org/en/latest/discussions/setup-py-deprecated/
+for more about the topic. Use the <em>build</em>, <em>pip</em> and <em>pytest</em> modules instead.</p>
+<ul>
+<li>With modern packaging, setuptools &gt;= 58.3.0, at the command line:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="o">#</span>
+<span class="o">#</span> <span class="n">It</span><span class="err">&#39;</span><span class="n">s</span> <span class="n">best</span> <span class="k">to</span> <span class="n">run</span> <span class="n">the</span> <span class="n">commands</span> <span class="n">below</span> <span class="k">in</span> <span class="n">a</span> <span class="n">python</span> <span class="n">virtual</span> <span class="n">env</span> <span class="p">(</span><span class="n">venv</span><span class="p">)</span> <span class="n">so</span> <span class="k">as</span> <span class="k">to</span>
+<span class="o">#</span> <span class="k">not</span> <span class="n">pollute</span> <span class="n">the</span> <span class="k">system</span> <span class="n">python</span> <span class="n">installation</span><span class="p">.</span>
+<span class="o">#</span>
+
+<span class="err">$</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">setuptools</span> <span class="n">wheel</span> <span class="n">build</span> <span class="n">pytest</span> <span class="n">six</span>
+<span class="err">$</span> <span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">build</span>
+<span class="err">$</span> <span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="c1">--force --no-index --find-links=dist jcc</span>
+</code></pre></div>
+
+<ul>
+<li>With older packaging, at the command line:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>$ pip install setuptools
+$ python setup.py build
+$ sudo python setup.py install
 </code></pre></div>
 
 <h2 id="requirements">Requirements</h2>
@@ -288,7 +305,7 @@ Python and Java versions.</p>
 <div id="footer">
   <div class="copyright">
     <p>
-      Copyright &copy; 2011-2026 The Apache Software Foundation, Licensed under
+      Copyright &copy; 2011-2027 The Apache Software Foundation, Licensed under
       the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.  <a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy Policy</a>      <br/>
       Apache and the Apache logo are trademarks of The Apache Software Foundation.  Apache Lucene, Apache Solr and their
       respective logos are trademarks of the Apache Software Foundation.  Please see the <a href="https://www.apache.org/foundation/marks/">Apache Trademark Policy</a>
