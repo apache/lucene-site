@@ -17,7 +17,7 @@ svn co https://svn.apache.org/repos/asf/lucene/pylucene/trunk/jcc jcc
 
 JCC is a Python extension written in Python and C++. It requires a Java Runtime
 Environment to operate as it uses Java's reflection APIs to do its work. It is
-built and installed via _distutils_ or [setuptools](https://pypi.python.org/pypi/setuptools).
+built and installed via [setuptools](https://pypi.python.org/pypi/setuptools).
 
 - On MacOS and Windows, _setup.py_ will attempt to find a JDK on your system and
 report what it found by showing the values for _JAVAHOME_ and _JAVAFRAMEWORKS_ it
@@ -31,10 +31,29 @@ to override them. The values hereby configured are going to be compiled into JCC
 _config.py_ file and are going to be used by JCC when invoking _setuptools_ to
 compile the extensions it is used to generate code for.
 
-- At the command line, enter:
+With modern packaging, setuptools >= 58.3.0, a number of setup.py commands are
+no longer supported. Invoking setup.py on the command line is deprecated but,
+as of Python 3.15, still works.
+See https://packaging.python.org/en/latest/discussions/setup-py-deprecated/
+for more about the topic. Use the _build_, _pip_ and _pytest_ modules instead.
+
+- With modern packaging, setuptools >= 58.3.0, at the command line:
 ```
-python setup.py build
-sudo python setup.py install
+#
+# It's best to run the commands below in a python virtual env (venv) so as to
+# not pollute the system python installation.
+#
+
+$ pip install setuptools wheel build pytest six
+$ python -m build
+$ python -m pip install --force --no-index --find-links=dist jcc
+```
+
+- With older packaging, at the command line:
+```
+$ pip install setuptools
+$ python setup.py build
+$ sudo python setup.py install
 ```
 
 ## Requirements
