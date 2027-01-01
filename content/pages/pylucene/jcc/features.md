@@ -12,7 +12,13 @@ _initVM(classpath, ...)_. More about this function in [here](#api).*
 
 JCC is a Python extension written in Python and C++. It requires a Java Runtime
 Environment (JRE) to operate as it uses Java's reflection APIs to do its work.
-It is built and installed via _distutils_ or _setuptools_.
+It is built and installed via _setuptools_.
+
+With modern packaging, setuptools >= 58.3.0, a number of setup.py commands are
+no longer supported. Invoking setup.py on the command line is deprecated but,
+as of Python 3.15, still works.
+See https://packaging.python.org/en/latest/discussions/setup-py-deprecated/
+for more about the topic. Use the _build_, _pip_ and _pytest_ modules instead.
 
 See [installation](install.html) for more information and operating system
 specific notes.
@@ -22,7 +28,7 @@ specific notes.
 JCC is installed as a package and how to invoke it depends on the Python version
 used:
 
-- python 3.6: **python -m jcc**
+- python 3.6 and newer: **python -m jcc**
 - python 2.7: **python -m jcc**
 - python 2.6: **python -m jcc.\_\_main\_\_**
 - python 2.5: **python -m jcc**
@@ -36,8 +42,7 @@ used:
 JCC started as a C++ code generator for hiding the gory details of accessing
 methods and fields on Java classes via Java's
 [Native Invocation Interface](https://java.sun.com/j2se/1.5.0/docs/guide/jni/spec/invocation.html).
-These C++ wrappers make it possible to access a Java object as if it was a regular
-C++ object.
+These C++ wrappers make it possible to access a Java object as if it was a regular C++ object.
 
 It then became apparent that JCC could also generate the C++ wrappers for making
 these classes available to Python. Every class that gets thus wrapped becomes a
